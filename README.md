@@ -3,7 +3,6 @@
 > **Advanced quantitative finance analysis of market impact functions and optimal execution strategies**
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Complete-brightgreen.svg)]()
 
 ## 🎯 Project Overview
@@ -194,13 +193,8 @@ This is a completed work trial task, but suggestions for improvements are welcom
 3. Make your changes
 4. Submit a pull request
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
 ## 🙏 Acknowledgments
 
-- **Blockhouse** for providing the work trial task
 - **Quantitative Finance Community** for research and methodologies
 - **Open Source Tools** - pandas, numpy, matplotlib, scipy
 
