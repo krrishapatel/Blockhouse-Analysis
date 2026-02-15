@@ -1,52 +1,52 @@
-# 📊 Blockhouse Order Book Analysis & Optimal Execution
+#  Blockhouse Order Book Analysis & Optimal Execution
 
 > **Advanced quantitative finance analysis of market impact functions and optimal execution strategies**
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Status](https://img.shields.io/badge/Status-Complete-brightgreen.svg)]()
 
-## 🎯 Project Overview
+##  Project Overview
 
 This repository contains a comprehensive analysis of order book data for the **Blockhouse Work Trial Task**, focusing on:
 - **Temporary Impact Modeling** - How large orders affect market prices
 - **Optimal Execution Strategies** - Mathematical frameworks for minimizing trading costs
 - **Cross-Ticker Analysis** - Consistent patterns across different assets
 
-## 🚀 Key Features
+##  Key Features
 
-- **📈 Market Impact Analysis** - Power law vs. linear impact modeling
-- **⚡ Optimal Execution Framework** - Dynamic programming solutions
-- **🔍 Real Market Data** - 200MB+ of order book snapshots
-- **📊 Interactive Visualizations** - Impact function charts and analysis
-- **🧮 Mathematical Rigor** - Complete mathematical framework
+- ** Market Impact Analysis** - Power law vs. linear impact modeling
+- ** Optimal Execution Framework** - Dynamic programming solutions
+- ** Real Market Data** - 200MB+ of order book snapshots
+- ** Interactive Visualizations** - Impact function charts and analysis
+- ** Mathematical Rigor** - Complete mathematical framework
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 Blockhouse Data/
-├── 📊 Analysis Scripts/
+├──  Analysis Scripts/
 │   ├── final_analysis.py          # Complete working analysis
 │   ├── blockhouse_analysis.py     # Comprehensive analysis
 │   └── simple_analysis.py         # Simplified version
-├── 📈 Results & Visualizations/
+├──  Results & Visualizations/
 │   ├── CRWV_impact_analysis.png   # CRWV impact analysis
 │   ├── FROG_impact_analysis.png   # FROG impact analysis
 │   └── SOUN_impact_analysis.png   # SOUN impact analysis
-├── 📋 Documentation/
+├──  Documentation/
 │   ├── FINAL_SUMMARY.md           # Executive summary
 │   ├── blockhouse_analysis_writeup.md  # Technical writeup
 │   └── README.md                  # This file
-├── 💾 Data/
+├──  Data/
 │   ├── extracted_data/            # Processed order book data
 │   ├── CRWV.zip                   # CRWV order book data
 │   ├── FROG.zip                   # FROG order book data
 │   └── SOUN.zip                   # SOUN order book data
-└── 🛠️ Setup/
+└──  Setup/
     ├── requirements.txt            # Python dependencies
     └── blockhouse_env/            # Virtual environment
 ```
 
-## 🎯 Key Results
+##  Key Results
 
 ### Impact Function Performance
 
@@ -62,7 +62,7 @@ Blockhouse Data/
 - **Time-varying impact** - market conditions affect execution costs
 - **Cross-ticker consistency** - similar patterns across different assets
 
-## 🛠️ Installation & Setup
+##  Installation & Setup
 
 ### Prerequisites
 - Python 3.8+
@@ -95,7 +95,7 @@ seaborn >= 0.11.0
 scipy >= 1.9.0
 ```
 
-## 📊 Usage Examples
+##  Usage Examples
 
 ### Basic Impact Analysis
 ```python
@@ -122,7 +122,7 @@ allocation = optimal_execution(total_shares, time_periods)
 print(f"Optimal allocation: {allocation[:5]} shares per period")
 ```
 
-## 🧮 Mathematical Framework
+##  Mathematical Framework
 
 ### Problem Formulation
 ```
@@ -142,7 +142,7 @@ Where:
 2. **Power Law Impact**: Convex optimization with constraints
 3. **Dynamic Programming**: For general time-varying functions
 
-## 📈 Data Sources
+##  Data Sources
 
 The analysis uses real order book data for three tickers:
 - **CRWV** - 56.6 MB of order book snapshots
@@ -155,7 +155,7 @@ Each dataset contains:
 - Timestamp information
 - Order book snapshots throughout the trading day
 
-## 🎨 Visualizations
+##  Visualizations
 
 The project generates comprehensive visualizations showing:
 - **Impact Function Fits** - Model performance comparisons
@@ -163,14 +163,14 @@ The project generates comprehensive visualizations showing:
 - **Execution Cost Analysis** - Trading cost optimization
 - **Cross-Ticker Comparisons** - Consistent patterns across assets
 
-## 🚀 Advanced Features
+##  Advanced Features
 
 - **Real-time Impact Estimation** - Dynamic impact function updates
 - **Risk Management Integration** - Position sizing constraints
 - **Market Microstructure Analysis** - Order book dynamics
 - **Performance Benchmarking** - Model comparison metrics
 
-## 📝 Technical Details
+##  Technical Details
 
 ### Code Architecture
 - **Modular Design** - Separate functions for different analysis components
@@ -184,7 +184,7 @@ The project generates comprehensive visualizations showing:
 - **Visualization**: Interactive charts with matplotlib/seaborn
 - **Memory Usage**: Optimized for large-scale analysis
 
-## 🤝 Contributing
+##  Contributing
 
 This is a completed work trial task, but suggestions for improvements are welcome:
 
@@ -193,19 +193,11 @@ This is a completed work trial task, but suggestions for improvements are welcom
 3. Make your changes
 4. Submit a pull request
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - **Quantitative Finance Community** for research and methodologies
 - **Open Source Tools** - pandas, numpy, matplotlib, scipy
 
-## 📞 Contact
-
-- **Author**: Krrisha Patel
-- **Project**: Blockhouse Work Trial Task
-- **Date**: July 2025
-
 ---
-
-⭐ **Star this repository if you find it helpful!**
 
 > *"The best way to predict the future is to study the past."* - Quantitative Finance Principle
