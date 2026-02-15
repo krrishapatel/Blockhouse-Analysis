@@ -14,11 +14,11 @@ This repository contains a comprehensive analysis of order book data for the **B
 
 ##  Key Features
 
-- ** Market Impact Analysis** - Power law vs. linear impact modeling
-- ** Optimal Execution Framework** - Dynamic programming solutions
-- ** Real Market Data** - 200MB+ of order book snapshots
-- ** Interactive Visualizations** - Impact function charts and analysis
-- ** Mathematical Rigor** - Complete mathematical framework
+- **Market Impact Analysis** - Power law vs. linear impact modeling
+- **Optimal Execution Framework** - Dynamic programming solutions
+- **Real Market Data** - 200MB+ of order book snapshots
+- **Interactive Visualizations** - Impact function charts and analysis
+- **Mathematical Rigor** - Complete mathematical framework
 
 ##  Project Structure
 
