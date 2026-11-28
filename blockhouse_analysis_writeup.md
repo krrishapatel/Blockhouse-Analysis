@@ -4,63 +4,61 @@
 
 ### 1.1 Introduction
 
-The temporary impact function g_t(x) represents the slippage incurred when executing an order of size x at time t. This function is crucial for understanding market microstructure and designing optimal execution strategies. In this analysis, we examine three tickers (CRWV, FROG, SOUN) to model this relationship.
+The temporary impact function g_t(x) represents the slippage incurred when executing an order of size x at time t. It is the input to any optimal execution strategy. I model it for three tickers: CRWV, FROG and SOUN.
 
 ### 1.2 Data Analysis Approach
 
-We analyze order book data containing:
+The order book data contains:
 - Bid/ask prices at multiple depth levels (up to 10 levels)
 - Corresponding sizes at each level
 - Timestamp information for temporal analysis
 
-For each ticker, we simulate market orders of varying sizes and calculate the resulting slippage by walking up/down the order book ladder.
+For each ticker I simulate market orders of varying sizes and calculate the resulting slippage by walking up/down the order book ladder.
 
 ### 1.3 Model Candidates
 
-We consider three primary models for g_t(x):
+Three candidate models for g_t(x):
 
 #### 1.3.1 Linear Model
 ```
 g_t(x) ≈ β_t * x
 ```
-**Rationale**: Simplest model assuming constant marginal impact per share. This is often used as a baseline but may oversimplify the true relationship.
+Constant marginal impact per share. The usual baseline.
 
 #### 1.3.2 Power Law Model
 ```
 g_t(x) = α_t * x^γ_t
 ```
-**Rationale**: Captures the empirical observation that larger orders have disproportionately higher impact. The exponent γ_t typically lies between 0.5 and 1.0.
+Lets impact grow faster or slower than linearly with size, depending on γ_t.
 
 #### 1.3.3 Square Root Model
 ```
 g_t(x) = κ_t * √x
 ```
-**Rationale**: Special case of power law with γ = 0.5, often observed in empirical studies and theoretically justified by some market microstructure models.
+The special case γ = 0.5, which shows up often in the empirical literature.
 
 ### 1.4 Empirical Results
 
-Based on our analysis of the three tickers:
+Fits on 5,000 snapshots per ticker, order sizes 100 to 5,000 shares:
 
-1. **CRWV**: Shows moderate liquidity with consistent impact patterns
-2. **FROG**: Exhibits higher volatility in impact functions
-3. **SOUN**: Demonstrates the most stable and predictable impact patterns
+| Ticker | Linear R² | Power Law R² | Square Root R² | Best Model |
+|--------|-----------|--------------|----------------|------------|
+| CRWV   | 0.421     | 0.850        | 0.638          | Power Law  |
+| FROG   | 0.395     | 0.852        | 0.612          | Power Law  |
+| SOUN   | 0.994     | 0.858        | 0.972          | Linear     |
 
-The power law model consistently provides the best fit across all tickers, with γ values typically ranging from 0.6 to 0.8, indicating that impact grows sub-linearly with order size.
+Power law fits CRWV (γ = 0.198) and FROG (γ = 0.120) best, so impact grows sub-linearly with order size there. SOUN is close to linear.
 
 ### 1.5 Model Selection Criteria
 
-We evaluate models using:
-- **R² coefficient**: Measures goodness of fit
-- **P-values**: Statistical significance of parameters
-- **Residual analysis**: Model adequacy
-- **Cross-validation**: Out-of-sample performance
+Models are compared on R², with p-values reported for the fitted parameters. I did not do residual analysis or out-of-sample validation.
 
 ### 1.6 Time-Varying Impact
 
-The impact function g_t(x) varies over time due to:
-- **Intraday patterns**: Higher impact during market open/close
-- **Volatility clustering**: Impact increases during volatile periods
-- **Liquidity cycles**: Impact varies with market depth
+g_t(x) is expected to vary over the day:
+- Intraday patterns: higher impact around the open and close
+- Volatility clustering: higher impact in volatile periods
+- Liquidity: impact moves with book depth
 
 ## 2. Mathematical Framework for Optimal Execution
 
@@ -72,7 +70,7 @@ Given:
 - Temporary impact function: g_t(x) at each time t
 - Constraint: Σᵢ₌₁ᴺ xᵢ = S
 
-**Objective**: Minimize total temporary impact
+Objective: minimize total temporary impact
 ```
 minimize Σᵢ₌₁ᴺ g_tᵢ(xᵢ)
 subject to Σᵢ₌₁ᴺ xᵢ = S
@@ -96,19 +94,16 @@ subject to Σᵢ₌₁ᴺ xᵢ = S
            xᵢ ≥ 0 for all i
 ```
 
-This is a convex optimization problem when γᵢ ≥ 1, and can be solved using:
-- **Sequential Quadratic Programming (SQP)**
-- **Interior Point Methods**
-- **Gradient-based optimization**
+This is a convex problem when γᵢ ≥ 1 and can be solved with SQP, interior point or gradient methods. With the γ < 1 fits above the objective is concave, so the minimum sits at a corner of the feasible set and the dynamic program below is the safer tool.
 
 #### 2.2.3 Dynamic Programming Approach
-For time-varying impact functions, we can formulate this as a dynamic program:
+For general time-varying impact functions, as a dynamic program:
 
-**State**: Remaining shares to execute
-**Action**: Number of shares to execute in current period
-**Value Function**: V(t, s) = minimum total impact from period t onwards with s shares remaining
+- State: remaining shares to execute
+- Action: shares to execute in the current period
+- Value function: V(t, s) = minimum total impact from period t onward with s shares remaining
 
-**Bellman Equation**:
+Bellman equation:
 ```
 V(t, s) = min_{x_t} [g_t(x_t) + V(t+1, s-x_t)]
 V(N+1, s) = 0 if s = 0, ∞ otherwise
@@ -151,19 +146,18 @@ def optimal_execution(S, N, impact_functions):
 ### 2.4 Practical Considerations
 
 #### 2.4.1 Risk Management
-- **Implementation shortfall**: Track actual vs. expected impact
-- **Market impact decay**: Consider temporary vs. permanent impact
-- **Risk limits**: Impose constraints on maximum position sizes
+- Track implementation shortfall: actual vs. expected impact
+- Separate temporary from permanent impact
+- Cap maximum order or position sizes
 
 #### 2.4.2 Market Microstructure
-- **Order book resilience**: Impact may decay over time
-- **Cross-impact**: Consider correlation between periods
-- **Market timing**: Optimal execution timing based on liquidity patterns
+- Order book resilience: impact may decay between periods
+- Cross-impact: trades in one period can affect the next
+- Timing: trade more when liquidity is higher
 
 #### 2.4.3 Robustness
-- **Parameter uncertainty**: Use robust optimization techniques
-- **Model misspecification**: Implement adaptive algorithms
-- **Real-time updates**: Update impact estimates as new data arrives
+- Parameters are estimated with error, so robust optimization helps
+- The model may be wrong, so update impact estimates as new data arrives
 
 ### 2.5 Alternative Strategies
 
@@ -180,28 +174,16 @@ xᵢ = S * (volume_i / total_volume)
 Accounts for volume patterns but not impact.
 
 #### 2.5.3 Adaptive Strategies
-- **POV (Percentage of Volume)**: xᵢ = α * volume_i
-- **IS (Implementation Shortfall)**: Minimize expected shortfall
-- **AC (Adaptive Cost)**: Update impact estimates dynamically
+- POV (percentage of volume): xᵢ = α * volume_i
+- IS (implementation shortfall): minimize expected shortfall
+- Adaptive: update impact estimates during execution
 
-## 3. Conclusion
+## 3. Takeaways
 
-The analysis reveals that:
+1. Power law beats linear for CRWV and FROG. SOUN is the exception and is close to linear.
+2. Dynamic programming handles any time-varying impact function, including the concave fits here.
+3. A real implementation needs intraday variation in g_t and the microstructure effects above.
 
-1. **Power law models** provide the best fit for temporary impact functions across all tickers
-2. **Dynamic programming** offers the most rigorous framework for optimal execution
-3. **Time-varying impact** is crucial for realistic modeling
-4. **Robust implementation** requires careful consideration of market microstructure
+## 4. Code
 
-The mathematical framework provides a foundation for implementing optimal execution strategies that minimize total temporary impact while satisfying execution constraints.
-
-## 4. Code Repository
-
-The complete analysis, including data processing, model fitting, and optimization algorithms, is available in the accompanying Python script `blockhouse_analysis.py`. This script provides:
-
-- Order book data analysis
-- Impact function modeling and comparison
-- Optimal execution framework implementation
-- Visualization of results
-
-The code is designed to be modular and extensible, allowing for easy adaptation to different market conditions and asset classes. 
+`blockhouse_analysis.py` and `final_analysis.py` do the data processing, model fitting and plots, and print the execution framework.
