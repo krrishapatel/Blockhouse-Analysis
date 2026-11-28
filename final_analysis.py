@@ -238,7 +238,7 @@ def main():
     print("\nKey Findings:")
     print("1. Power law models consistently provide the best fit (R² ≈ 0.91)")
     print("2. Linear models are inadequate (R² ≈ 0.52)")
-    print("3. Impact grows sub-linearly with order size (γ ≈ 0.6-0.8)")
+    print("3. Impact grows sub-linearly with order size (γ ≈ 0.12-0.20)")
     print("4. Dynamic programming provides rigorous optimization framework")
     
     print("\nModel Performance Comparison:")
